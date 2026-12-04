@@ -24,8 +24,17 @@ const DesktopIcon: React.FC<DesktopIconProps> = ({ id, title, icon, content, hre
 
   return (
     <div 
-      className="flex flex-col items-center justify-center w-20 h-24 gap-1 p-1 rounded hover:bg-white/10 active:bg-blue-500/50 cursor-pointer group select-none"
+      role="button"
+      tabIndex={0}
+      aria-label={`Abrir ${title}`}
+      className="flex flex-col items-center justify-center w-20 h-24 gap-1 p-1 rounded hover:bg-white/10 active:bg-blue-500/50 focus-visible:bg-blue-500/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer group select-none"
       onDoubleClick={handleOpen}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          handleOpen();
+        }
+      }}
       onClick={() => {
         if (window.innerWidth < 768) {
           handleOpen();

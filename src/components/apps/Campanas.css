@@ -1,0 +1,157 @@
+/* The slide strip can be swiped without showing a browser scrollbar. */
+.campaigns-thumbnails {
+  scrollbar-width: none;
+}
+
+.campaigns-thumbnails::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 479px) {
+  .campaigns-heading {
+    padding: 9px 12px;
+  }
+
+  .campaigns-files {
+    padding: 8px;
+  }
+
+  .campaigns-body {
+    padding: 8px;
+  }
+
+  .campaigns-toolbar {
+    align-items: flex-start;
+  }
+
+  .campaigns-actions {
+    width: 100%;
+  }
+
+  .campaigns-actions a {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .campaigns-arrow {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 359px) {
+  .campaigns-file {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .campaigns-cover {
+    width: 60px;
+    height: 34px;
+  }
+
+  .campaigns-file-meta,
+  .campaigns-note {
+    display: none;
+  }
+}
+
+@media (max-height: 520px) {
+  .campaigns-heading {
+    padding: 5px 10px;
+  }
+
+  .campaigns-subtitle,
+  .campaigns-count,
+  .campaigns-thumbnails,
+  .campaigns-note {
+    display: none;
+  }
+
+  .campaigns-files {
+    display: flex;
+    padding: 5px 8px;
+  }
+
+  .campaigns-file {
+    width: min(50%, 180px);
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 3px;
+  }
+
+  .campaigns-cover {
+    width: 60px;
+    height: 34px;
+  }
+
+  .campaigns-file-meta {
+    display: none;
+  }
+
+  .campaigns-body {
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .campaigns-toolbar {
+    align-items: center;
+    gap: 4px;
+  }
+
+  .campaigns-actions {
+    width: auto;
+    gap: 4px;
+  }
+
+  .campaigns-actions a {
+    flex: none;
+    min-height: 26px;
+    padding: 2px 6px;
+  }
+
+  .campaigns-actions a:first-child {
+    display: none;
+  }
+}
+
+@media (max-height: 520px) and (min-width: 500px) {
+  .campaigns-viewer {
+    display: grid;
+    grid-template-columns: 142px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .campaigns-heading {
+    grid-column: 1 / -1;
+  }
+
+  .campaigns-files {
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: column;
+    align-items: stretch;
+    border-right: 1px solid #dfe3e9;
+    border-bottom: 0;
+  }
+
+  .campaigns-file {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+  }
+
+  .campaigns-cover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .campaigns-body {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}

@@ -10,6 +10,7 @@ import Contact from './apps/Contact';
 import Riopan from './apps/Riopan';
 import Cafam from './apps/Cafam';
 import Nestle from './apps/Nestle';
+import Campanas from './apps/Campanas';
 
 const Desktop: React.FC = () => {
   const { windows } = useWindows();
@@ -23,7 +24,7 @@ const Desktop: React.FC = () => {
       />
 
       {/* Desktop Icons Grid */}
-      <div className="absolute inset-0 p-4 flex flex-col gap-4 flex-wrap content-start z-0">
+      <div className="absolute inset-x-0 top-0 bottom-10 p-4 flex flex-col gap-4 flex-wrap content-start z-0">
         <DesktopIcon 
           id="about-me"
           title="Sobre Mí"
@@ -53,6 +54,12 @@ const Desktop: React.FC = () => {
           title="Nestlé"
           icon={<XpFolderIcon />}
           content={<Nestle />}
+        />
+        <DesktopIcon
+          id="campanas"
+          title="Campañas"
+          icon={<XpFolderIcon />}
+          content={<Campanas />}
         />
         <DesktopIcon 
           id="contact"

@@ -1,0 +1,1 @@
+src/assets/campañas/*.pptx filter=lfs diff=lfs merge=lfs -text

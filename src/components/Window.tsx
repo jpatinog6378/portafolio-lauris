@@ -13,9 +13,25 @@ const Window: React.FC<WindowProps> = ({ windowData }) => {
   const { closeWindow, minimizeWindow, focusWindow } = useWindows();
   
   // Default to maximized on mobile
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-  const [isMaximized, setIsMaximized] = useState(isMobile);
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
+  const [isCompactCampaign, setIsCompactCampaign] = useState(() =>
+    typeof window !== 'undefined' && windowData.id === 'campanas' && (window.innerWidth < 1024 || window.innerHeight < 680)
+  );
+  const [isMaximized, setIsMaximized] = useState(isMobile || isCompactCampaign);
   const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const updateViewport = () => {
+      const mobile = window.innerWidth < 768;
+      const compactCampaign = windowData.id === 'campanas' && (window.innerWidth < 1024 || window.innerHeight < 680);
+      setIsMobile(mobile);
+      setIsCompactCampaign(compactCampaign);
+      if (mobile || compactCampaign) setIsMaximized(true);
+    };
+
+    window.addEventListener('resize', updateViewport);
+    return () => window.removeEventListener('resize', updateViewport);
+  }, [windowData.id]);
 
   useEffect(() => {
     const t = setTimeout(() => setIsLoading(false), 2000);
@@ -82,7 +98,7 @@ const Window: React.FC<WindowProps> = ({ windowData }) => {
       </div>
 
       {/* Modern Content Area */}
-      <div className="flex-1 overflow-auto bg-white m-[2px] border border-[#a2a095] relative">
+      <div className={cn("relative m-[2px] min-h-0 flex-1 overflow-auto border border-[#a2a095] bg-white", windowData.id === 'campanas' && "overflow-hidden")}>
         {isLoading && (
           <div className="absolute inset-0 z-50 bg-[#ece9d8] flex items-center justify-center p-4">
             <div className="flex flex-col items-center gap-2 max-w-[280px] w-full text-center">
